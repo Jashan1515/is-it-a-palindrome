@@ -1,0 +1,179 @@
+** start of index.html **
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Palindrome Checker</title>
+    <script src="https://kit.fontawesome.com/042f693bb6.js" crossorigin="anonymous"></script>
+    <link rel='stylesheet' href='styles.css' />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andada+Pro:ital,wght@0,400..840;1,400..840&family=Inconsolata:wght@200..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <h1>Is It a Palindrome?</h1>
+    <div class='first'>
+        <p>Enter in any text:</p>
+    <div class='input-btn'><input id='text-input' /> 
+    <button id='check-btn'>Check</button></div>
+    <p id='result'></p>
+    </div>
+    <div class='info'>
+        <span class='icon'><i class="fa-regular fa-lightbulb"></i></span>
+        <p> A palindrome is a word or sentence that's spelled the same way both forward and backward, ignoring punctuation, case, and spacing.</p>
+    </div>
+    <script src='script.js'></script>
+</body>
+
+</html>
+
+
+** end of index.html **
+
+** start of styles.css **
+
+*, *::after, *::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  
+}
+:root {
+  --bg: #5D4CC8;
+  --green: #4CC85C;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(
+    90deg,
+    #32267D 5%,
+    var(--bg),
+    #32267D 95%
+    );
+}
+h1 {
+  margin: 20px;
+  font-size: 40px;
+  font-weight: 1000;
+}
+
+.first, .info {
+  margin: 10px auto;
+  width: 55%;
+  max-width: 450px;
+  min-width: 250px;
+  border-radius: 20px;
+  padding: 15px;
+  border-bottom: 
+  5px outset 
+  var(--green);
+}
+
+/* first div */
+.first {
+  background-color: white;
+  
+}
+
+.first > p {
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+.input-btn {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+#text-input {
+  border: none;
+  border-bottom: 2px solid #32267D;
+  font-size: 16px;
+  height: 25px;
+  
+}
+
+#text-input:focus, #text-input:hover {
+  background-color: #CDC8EE;
+  border-radius: 3px;
+  border: none;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+#check-btn {
+  background-color: #6E5FCE;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 10px;
+  margin: 10px;
+  border: none;
+  cursor: pointer;
+}
+#check-btn:hover {
+  background-color: #32267D;
+  transition: 0.3s ease;
+}
+
+
+
+h1, p {
+  font-family: Andada Pro, sans-serif;
+}
+/* info div */
+.info {
+  background-color: #C85D4C;
+  color: #F9EDEB;
+  display: flex;
+  justify-content: center;
+  font-size: 20px;
+  word-spacing: 1px;
+}
+.icon {
+  font-size: 20px;
+}
+
+** end of styles.css **
+
+** start of script.js **
+
+const checkBtn = document.getElementById('check-btn');
+const input = document.getElementById('text-input');
+const result = document.getElementById('result')
+
+function isPalindrome(value) {
+  const regex = /[a-z]|[0-9]/gi;
+const matches = value.matchAll(regex);
+let rev = [];
+value= '';
+for(let match of matches) {
+  value += match[0];
+  rev.unshift(match[0]);
+}
+if(value === rev.join('')) {
+  return true;
+} else {
+  false
+}
+}
+
+checkBtn.addEventListener('click', ()=> {
+  if(input.value == '') {
+     return alert('Please input a value')
+  }
+  result.innerHTML = isPalindrome(input.value.toLowerCase()) ? `<p><b>${input.value}</b> is a palindrome<p>` : `<p><b>${input.value}</b> is not a palindrome</p>`;
+  input.value = '';
+})
+
+
+
+** end of script.js **
+
